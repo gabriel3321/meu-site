@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" width="320" height="72" role="img" aria-label="Radar Ofertas 360">
+  <defs>
+    <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#173763"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF04A"/>
+      <stop offset="100%" stop-color="#F5D800"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem Circle -->
+  <rect x="4" y="6" width="60" height="60" rx="16" fill="url(#radarGrad)"/>
+  <circle cx="34" cy="36" r="21" fill="none" stroke="#FFF04A" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="34" cy="36" r="13" fill="none" stroke="#FFF04A" stroke-width="2" stroke-opacity="0.65"/>
+  <!-- Radar Sweep Wedge -->
+  <path d="M34 36 L34 15 A21 21 0 0 1 52 25 Z" fill="url(#pulseGrad)" fill-opacity="0.85"/>
+  <line x1="34" y1="36" x2="50" y2="23" stroke="#FFF04A" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="36" r="4" fill="#FFF04A"/>
+  <circle cx="46" cy="27" r="3" fill="#E62E2D"/>
+  <!-- Typography -->
+  <text x="76" y="34" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="24" fill="#0B1F3A" letter-spacing="-0.5">Radar Ofertas</text>
+  <rect x="76" y="42" width="54" height="22" rx="6" fill="#E62E2D"/>
+  <text x="103" y="57" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">360°</text>
+  <text x="138" y="57" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="12" fill="#475569" letter-spacing="0.4">ACHADINHOS &amp; DESCONTOS</text>
+</svg>

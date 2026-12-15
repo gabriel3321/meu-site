@@ -1,0 +1,77 @@
+openapi: 3.1.0
+info:
+  title: Radar Ofertas 360 API
+  version: 1.0.0
+  description: >
+    Especificação RESTful de referência para evolução do Radar Ofertas 360
+    (Vitrine Pública, Redirecionamento Rastreado de Afiliados e Painel Administrativo RBAC).
+servers:
+  - url: https://api.radarofertas360.com.br/v1
+    description: Servidor de Produção (Referência Arquitetural)
+paths:
+  /catalog/offers:
+    get:
+      summary: Lista ofertas ativas com paginação, busca e filtros
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: subcategory
+          in: query
+          schema: { type: string }
+        - name: min_discount
+          in: query
+          schema: { type: integer, minimum: 0, maximum: 99 }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [relevance, discount, price_asc, price_desc, newest] }
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: per_page
+          in: query
+          schema: { type: integer, default: 12, maximum: 60 }
+      responses:
+        '200':
+          description: Lista paginada de ofertas verificadas
+  /go/{skuCode}:
+    get:
+      summary: Redirecionamento seguro (HTTP 302) para loja parceira com telemetria anônima
+      parameters:
+        - name: skuCode
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '302':
+          description: Redireciona para affiliate_url da oferta
+  /admin/offers:
+    post:
+      summary: Cadastra nova oferta curada (Requer JWT Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Oferta criada com sucesso
+  /admin/offers/{id}:
+    patch:
+      summary: Atualiza preço, status ou metadados de uma oferta
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Oferta atualizada
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

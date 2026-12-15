@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar Ofertas 360 — Achadinhos, Promoções e Superofertas Verificadas</title>
+  <meta name="description" content="Por que perder horas pesquisando preços? O Radar pesquisa ofertas para você! Descubra promoções e achadinhos curados em 12 departamentos.">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radar Ofertas 360 — O Radar pesquisa ofertas para você!">
+  <meta property="og:description" content="Vitrine inteligente de curadoria de ofertas e achadinhos em 12 departamentos.">
+  <meta property="og:image" content="assets/img/banners/banner-1.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a href="#mainContent" class="sr-only">Pular para o conteúdo principal</a>
+
+  <!-- Top Demo & Transparency Notice -->
+  <div class="top-notice" role="region" aria-label="Aviso de demonstração e transparência">
+    <div class="container top-notice__inner">
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        <span class="top-notice__badge">Vitrine Demo • Sem Venda Direta</span>
+        <span class="top-notice__tagline">Por que perder horas pesquisando preços? O Radar pesquisa ofertas para você!</span>
+      </div>
+      <div class="top-notice__links">
+        <button type="button" data-open-legal="howItWorksModal">Como Funciona</button>
+        <button type="button" data-open-legal="privacyModal">Privacidade (LGPD)</button>
+        <button type="button" data-open-legal="termsModal">Termos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container site-header__main">
+      <a href="#" class="brand-link" id="brandHomeLink" aria-label="Radar Ofertas 360 - Página Inicial">
+        <img src="assets/img/brand/logo.svg" alt="Radar Ofertas 360" width="210" height="46">
+      </a>
+
+      <form class="search-bar" role="search" onsubmit="return false;">
+        <label for="searchInput" class="sr-only">Buscar ofertas, produtos ou categorias</label>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-bar__input"
+          placeholder="Busque por Smart TV, Air Fryer, Notebook, Ferramentas, Pet..."
+          autocomplete="off"
+        >
+        <button type="button" id="clearSearchBtn" class="search-bar__clear" aria-label="Limpar busca">✕</button>
+        <button type="submit" class="search-bar__btn" aria-label="Pesquisar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon-pill" id="openFavoritesBtn" aria-label="Abrir lista de favoritos">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Favoritos</span>
+          <span class="pill-counter" id="favCounter">0</span>
+        </button>
+        <button type="button" class="btn-icon-pill btn-icon-pill--solar" id="openAdminBtn" aria-label="Abrir Painel Administrativo Demo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Painel Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 12 Categories Navigation Strip -->
+    <nav class="cat-nav" aria-label="Departamentos e Categorias">
+      <div class="container">
+        <ul class="cat-nav__list" id="categoryNavList"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container">
+    <!-- Hero Carousel (5 Promotional Banners) -->
+    <section class="hero-section" aria-label="Destaques e Campanhas">
+      <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel">
+        <div class="hero-track" id="heroTrack"></div>
+        <button type="button" class="hero-control hero-control--prev" id="heroPrev" aria-label="Banner anterior">‹</button>
+        <button type="button" class="hero-control hero-control--next" id="heroNext" aria-label="Próximo banner">›</button>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Selecionar banner"></div>
+      </div>
+
+      <!-- Value Proposition Strip -->
+      <div class="trust-strip">
+        <div class="trust-card">
+          <div class="trust-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h2 class="trust-card__title">Economize Horas de Busca</h2>
+            <p class="trust-card__desc">Monitoramos oportunidades reais para você decidir rápido.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <h2 class="trust-card__title">Curadoria Inteligente 360°</h2>
+            <p class="trust-card__desc">60 achadinhos organizados em 12 departamentos essenciais.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+          <div>
+            <h2 class="trust-card__title">Direto para a Loja Parceira</h2>
+            <p class="trust-card__desc">Sem carrinho intermediário: compra segura no lojista oficial.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h2 class="trust-card__title">Transparência &amp; LGPD</h2>
+            <p class="trust-card__desc">Vitrine demonstração sem coleta invasiva de dados pessoais.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Visual Departments Grid -->
+    <section class="section-block" aria-labelledby="deptHeading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="deptHeading">Navegue pelos 12 Departamentos</h2>
+          <p class="section-subtitle">Clique em qualquer departamento para filtrar a vitrine instantaneamente.</p>
+        </div>
+      </div>
+      <div class="dept-grid" id="departmentsGrid"></div>
+    </section>
+
+    <!-- Main Offers Showcase -->
+    <section class="section-block" id="vitrineOfertas" aria-labelledby="vitrineHeading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="vitrineHeading">Vitrine de Ofertas &amp; Achadinhos</h2>
+          <p class="section-subtitle">Preços sujeitos à alteração e disponibilidade nas lojas parceiras (dados demonstrativos).</p>
+        </div>
+        <span class="results-badge" id="resultsCount">Carregando ofertas...</span>
+      </div>
+
+      <!-- Filter & Sort Toolbar -->
+      <div class="catalog-toolbar" role="region" aria-label="Filtros e ordenação de ofertas">
+        <div class="filter-group">
+          <label for="filterCategory" class="sr-only">Categoria</label>
+          <select id="filterCategory" class="filter-select"></select>
+
+          <label for="filterSubcategory" class="sr-only">Subcategoria</label>
+          <select id="filterSubcategory" class="filter-select" disabled>
+            <option value="all">Todas as Subcategorias</option>
+          </select>
+
+          <label for="filterDiscount" class="sr-only">Desconto mínimo</label>
+          <select id="filterDiscount" class="filter-select">
+            <option value="0">Qualquer desconto</option>
+            <option value="25">25% OFF ou mais</option>
+            <option value="35">35% OFF ou mais</option>
+            <option value="40">40% OFF ou mais</option>
+          </select>
+
+          <button type="button" id="toggleCuratedBtn" class="filter-toggle">
+            <span>★ Somente Achadinhos Radar</span>
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortSelect" style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">Ordenar:</label>
+          <select id="sortSelect" class="filter-select">
+            <option value="relevance">Relevância Radar</option>
+            <option value="discount">Maior Desconto (%)</option>
+            <option value="price_asc">Menor Preço</option>
+            <option value="price_desc">Maior Preço</option>
+            <option value="newest">Mais Recentes</option>
+          </select>
+          <button type="button" id="resetFiltersBtn" class="btn-details" style="height:38px;">Limpar</button>
+        </div>
+      </div>
+
+      <!-- Offers Grid -->
+      <div class="offers-grid" id="offersGrid"></div>
+
+      <!-- Pagination -->
+      <nav class="pagination-bar" id="paginationBar" aria-label="Paginação de ofertas"></nav>
+    </section>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="background:#FFFFFF;display:inline-block;padding:0.45rem 0.75rem;border-radius:12px;margin-bottom:0.85rem;">
+            <img src="assets/img/brand/logo.svg" alt="Radar Ofertas 360" width="190" height="42">
+          </div>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0 0 0.75rem;">
+            <strong>Por que perder horas pesquisando preços? O Radar pesquisa ofertas para você!</strong><br>
+            Plataforma de curadoria, descoberta e redirecionamento inteligente para ofertas e achadinhos online.
+          </p>
+          <p style="font-size:0.78rem;color:#94A3B8;margin:0;">
+            Aviso Legal: Este site opera em modo vitrine de demonstração. Não realizamos vendas diretas, cobranças ou entregas.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Departamentos Populares</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-cat="superofertas">Superofertas</button></li>
+            <li><button type="button" data-cat="eletronicos">Eletrônicos</button></li>
+            <li><button type="button" data-cat="informatica">Informática</button></li>
+            <li><button type="button" data-cat="eletrodomesticos">Eletrodomésticos</button></li>
+            <li><button type="button" data-cat="casa-e-cozinha">Casa e Cozinha</button></li>
+            <li><button type="button" data-cat="ferramentas">Ferramentas</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Institucional &amp; LGPD</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-open-legal="howItWorksModal">Como o Radar Funciona</button></li>
+            <li><button type="button" data-open-legal="privacyModal">Política de Privacidade (LGPD)</button></li>
+            <li><button type="button" data-open-legal="termsModal">Termos de Uso &amp; Afiliados</button></li>
+            <li><button type="button" id="footerAdminBtn">Painel Administrativo (Demo)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Compromisso de Transparência</h3>
+          <p style="font-size:0.83rem;line-height:1.55;margin:0 0 0.75rem;">
+            Os links de ofertas direcionam para lojas parceiras. Podemos receber comissões de afiliados sem nenhum custo adicional para você.
+          </p>
+          <span class="top-notice__badge">100% Estático • GitHub Pages Ready</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Radar Ofertas 360. Todos os direitos reservados.</span>
+        <span>Catálogo Demonstrativo (60 produtos • 12 categorias • 5 banners)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Offer Detail & Outbound Redirect -->
+  <div class="modal-backdrop" id="offerDetailModal" role="dialog" aria-modal="true" aria-labelledby="offerDetailTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="offerDetailTitle">Detalhes da Oferta</h2>
+        <button type="button" class="modal-close" data-close-modal="offerDetailModal" aria-label="Fechar janela">✕</button>
+      </div>
+      <div class="modal-body" id="offerDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Favorites -->
+  <div class="modal-backdrop" id="favoritesModal" role="dialog" aria-modal="true" aria-labelledby="favoritesModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="favoritesModalTitle">Minhas Ofertas Favoritas</h2>
+        <button type="button" class="modal-close" data-close-modal="favoritesModal" aria-label="Fechar favoritos">✕</button>
+      </div>
+      <div class="modal-body" id="favoritesModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Panel Demo -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <h2 id="adminModalTitle">Painel Administrativo — Radar Ofertas 360 (Demo)</h2>
+        <button type="button" class="modal-close" data-close-modal="adminModal" aria-label="Fechar painel administrativo">✕</button>
+      </div>
+      <div class="modal-body" id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: How It Works -->
+  <div class="modal-backdrop" id="howItWorksModal" role="dialog" aria-modal="true" aria-labelledby="howItWorksTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="howItWorksTitle">Como o Radar Ofertas 360 Funciona</h2>
+        <button type="button" class="modal-close" data-close-modal="howItWorksModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:0.92rem;line-height:1.65;">
+        <p><strong>1. Curadoria e Monitoramento:</strong> Nossa equipe e algoritmos selecionam ofertas com descontos reais e boa avaliação em 12 departamentos.</p>
+        <p><strong>2. Comparação Rápida:</strong> Você filtra por categoria, subcategoria, percentual de desconto ou palavra-chave sem precisar abrir dezenas de abas.</p>
+        <p><strong>3. Redirecionamento Transparente:</strong> Ao clicar em <em>Ver oferta na loja</em>, você é encaminhado diretamente ao ambiente oficial do lojista parceiro para concluir a compra com segurança.</p>
+        <div class="disclaimer-box">
+          <strong>Importante:</strong> O Radar Ofertas 360 é uma vitrine de descoberta e afiliação. Não vendemos produtos diretamente nem solicitamos dados de cartão de crédito.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Privacy Policy (LGPD) -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="privacyTitle">Política de Privacidade e Conformidade LGPD</h2>
+        <button type="button" class="modal-close" data-close-modal="privacyModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:0.9rem;line-height:1.65;">
+        <p>Em conformidade com a <strong>Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD)</strong>, o Radar Ofertas 360 adota o princípio da minimização de dados:</p>
+        <ul>
+          <li><strong>Sem Cadastro Obrigatório:</strong> Você navega livremente por todas as ofertas sem fornecer nome, CPF, e-mail ou telefone.</li>
+          <li><strong>Armazenamento Local (LocalStorage):</strong> Suas ofertas favoritas e preferência de consentimento são armazenadas exclusivamente no seu próprio dispositivo.</li>
+          <li><strong>Métricas Agregadas:</strong> Contabilizamos apenas contadores anônimos de cliques em ofertas para melhoria da curadoria.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Terms of Use -->
+  <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="termsTitle">Termos de Uso &amp; Divulgação de Afiliados</h2>
+        <button type="button" class="modal-close" data-close-modal="termsModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:0.9rem;line-height:1.65;">
+        <p><strong>Natureza do Serviço:</strong> O Radar Ofertas 360 atua exclusivamente como divulgador e curador de ofertas de lojas parceiras (programa de afiliados).</p>
+        <p><strong>Variação de Preços e Estoque:</strong> Os valores exibidos refletem o momento da curadoria e podem ser alterados a qualquer instante pelos lojistas parceiros. Sempre confira o preço final no carrinho da loja de destino.</p>
+        <p><strong>Ambiente de Demonstração:</strong> Os 60 produtos, preços e links desta versão são ilustrativos para validação técnica e visual da plataforma.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LGPD Consent Banner -->
+  <aside class="lgpd-banner" id="lgpdBanner" aria-label="Aviso de privacidade e armazenamento local">
+    <div style="font-size:0.84rem;line-height:1.45;">
+      <strong>Privacidade &amp; LGPD:</strong> Utilizamos armazenamento local no seu navegador apenas para salvar seus favoritos e preferências de vitrine, sem rastreamento invasivo.
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-shrink:0;">
+      <button type="button" class="btn-details" style="background:transparent;color:#FFF04A;border-color:rgba(255,240,74,0.4);" data-open-legal="privacyModal">Saiba mais</button>
+      <button type="button" class="btn-offer-cta" style="background:var(--solar-400);color:var(--navy-900);" id="acceptLgpdBtn">Concordar</button>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
